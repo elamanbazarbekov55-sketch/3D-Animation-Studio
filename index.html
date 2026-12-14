@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Animation Studio</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand"><span class="logo">◆</span> 3D Animation Studio</div>
+        <div class="project">
+          <input id="project-name" type="text" value="Новый проект" spellcheck="false" aria-label="Название проекта" />
+        </div>
+        <nav class="actions">
+          <button data-action="new" title="Новый проект (Ctrl+N)">Новый</button>
+          <button data-action="save" title="Сохранить в браузере (Ctrl+S)">Сохранить</button>
+          <button data-action="open" title="Открыть сохранённый проект">Открыть</button>
+          <button data-action="export" title="Скачать проект как .json">Экспорт</button>
+          <button data-action="import" title="Загрузить проект из .json">Импорт</button>
+        </nav>
+      </header>
+
+      <aside class="panel left">
+        <section>
+          <h3>Добавить объект</h3>
+          <div class="grid-buttons" id="add-buttons"></div>
+          <button class="wide" data-action="import-model" title="GLB / GLTF">Импорт модели (.glb)</button>
+        </section>
+        <section class="grow">
+          <h3>Объекты сцены</h3>
+          <ul id="outliner" class="outliner"></ul>
+        </section>
+      </aside>
+
+      <main id="viewport" class="viewport">
+        <div class="viewport-toolbar">
+          <button data-mode="translate" class="active" title="Перемещение (W)">Переместить</button>
+          <button data-mode="rotate" title="Вращение (E)">Вращать</button>
+          <button data-mode="scale" title="Масштаб (R)">Масштаб</button>
+          <span class="sep"></span>
+          <button data-action="focus" title="Фокус на объекте (F)">Фокус</button>
+          <button data-action="reset-camera" title="Сбросить камеру">Камера</button>
+        </div>
+        <div class="viewport-hint">ЛКМ — вращать камеру · Колесо — зум · ПКМ — панорама · Клик — выбрать</div>
+      </main>
+
+      <aside class="panel right">
+        <section>
+          <h3>Свойства</h3>
+          <div id="inspector" class="inspector"><p class="muted">Выберите объект</p></div>
+        </section>
+      </aside>
+
+      <footer class="timeline">
+        <button id="play-btn" title="Воспроизвести / пауза (Пробел)">▶</button>
+        <button id="stop-btn" title="В начало">■</button>
+        <input id="time-slider" type="range" min="0" max="10" step="0.01" value="0" />
+        <span id="time-label">0.00 s</span>
+        <label class="muted">Длительность
+          <input id="duration-input" type="number" min="1" max="600" step="1" value="10" />
+        </label>
+        <span id="status" class="status"></span>
+      </footer>
+    </div>
+
+    <input id="file-project" type="file" accept=".json,application/json" hidden />
+    <input id="file-model" type="file" accept=".glb,.gltf" hidden />
+    <dialog id="open-dialog">
+      <h3>Сохранённые проекты</h3>
+      <ul id="saved-list" class="saved-list"></ul>
+      <form method="dialog"><button>Закрыть</button></form>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
